@@ -62,3 +62,30 @@
 4. Configure the default gateway: sudo nmcli connection modify "Wired connection 1" ipv4.gateway 192.168.1.1
 5. Configure DNS: sudo nmcli connection modify "Wired connection 1" ipv4.dns 8.8.8.8
 6. Apply the configuration: sudo nmcli connection up "Wired connection 1"
+
+## How to check if a port or server is reachable
+### Server Reachability
+- Server reachability means checking whether one system can communicate with another system over a network.
+- Your Linux server has this IP:
+  - 192.168.1.100
+- You want to check whether another machine can communicate with it.
+- You can use:
+  - ping 192.168.1.100
+- If you receive replies, it indicates that the destination is reachable using ICMP.
+
+### Port Reachability
+- A port is a logical communication endpoint used by network services.
+- Different applications commonly use different ports.
+- SSH : 22
+- FTP : 21
+- HTTP : 80
+- HTTPS : 443
+- SMTP : 25
+- MySQL : 3306
+- Suppose your Linux server is running an SSH service on port 22.
+- You want to check whether another machine can connect to that particular port.
+- You can use: telnet 192.168.1.100 22
+- This checks TCP connectivity to port 22.
+- Important difference:
+  - ping → Checks IP-level connectivity using ICMP.
+  - telnet → Can test TCP connectivity to a particular port.
