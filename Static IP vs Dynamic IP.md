@@ -89,3 +89,42 @@
 - Important difference:
   - ping → Checks IP-level connectivity using ICMP.
   - telnet → Can test TCP connectivity to a particular port.
+
+## Final Networking Troubleshooting Flow
+       Network Problem
+              |
+              ↓
+     Check Network Interface
+         ip link show
+              |
+              ↓
+       Check IP Address
+          ip addr
+              |
+              ↓
+     Check Default Gateway
+          ip route
+              |
+              ↓
+       Test Connectivity
+          ping
+              |
+              ↓
+        Check DNS
+       dig / nslookup
+              |
+              ↓
+     Check Application Status
+       systemctl status
+              |
+              ↓
+      Check Listening Port
+       ss -tulnp
+              |
+              ↓
+       Check Firewall
+       firewall-cmd
+              |
+              ↓
+   Test Remote Port Connectivity
+          nc -zv
