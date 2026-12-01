@@ -1,0 +1,48 @@
+# Package management
+- A package is a collection of files required to install and run software on a Linux system.
+- For example, suppose you want to install Python on your Oracle Linux machine.
+- Python installation may require:
+  - Executable files.
+  - Libraries.
+  - Configuration files.
+  - Documentation.
+  - Dependencies required by Python.
+- Instead of manually downloading and configuring every file, Linux provides package management tools.
+- These tools help administrators:
+  - Install software.
+  - Remove software.
+  - Update existing software.
+  - Upgrade software.
+  - Check installed packages.
+  - Manage software dependencies.
+  - Verify installed packages.
+- Real-world example:
+  - Imagine your company has a Linux server, and your manager asks you to install Nginx.
+  - Instead of manually downloading all its files, you can execute: sudo dnf install nginx -y
+
+## RPM Packager
+- RPM stands for RPM Package Manager.
+- It is the package format and low-level package management system commonly used in Red Hat-based Linux distributions.
+- Examples of distributions using RPM packages:
+  - Oracle Linux
+  - Red Hat Enterprise Linux (RHEL)
+  - Rocky Linux
+  - AlmaLinux
+  - Fedora
+- sudo rpm -ivh nginx.rpm : It installs the package using the information contained in the RPM file.
+- Limitation : RPM does not automatically resolve and download missing dependencies from repositories.
+### Important RPM commands:
+- Install a package: sudo rpm -ivh package.rpm
+  - Options:
+    - -i : Install
+    - -v : Verbose output
+    - -h : Display installation progress using hash marks.
+- Upgrades a package: sudo rpm -Uvh package.rpm
+- Update an existing package: sudo rpm -Fvh package.rpm
+  - -F means freshen.
+- Remove a package: sudo rpm -e nginx
+  - -e means erase.
+- Check whether a package is installed: rpm -q nginx
+- List all installed packages: rpm -qa
+  - -q: Query
+  - -a: All installed packages
