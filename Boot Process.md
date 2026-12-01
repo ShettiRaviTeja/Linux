@@ -138,7 +138,7 @@
   - Troubleshoot startup problems.
   - Change kernel boot parameters.
 - Most commonly, you access these options through the GRUB2 boot menu.
-## How to access GRUP boot options
+## How to access GRUB boot options
 - When starting your Oracle Linux virtual machine:
   1. Restart the virtual machine.
   2. Display the GRUB menu.
